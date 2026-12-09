@@ -79,6 +79,13 @@ ZIP ohne Installation 14 Tage).
   Paketfassungen des CPU-Baus stehen fest in
   `environments/constraints_win_cpu.txt`; für CUDA gibt es keine solche Liste.
 
+- **Bau-Rechner von GitHub.** Der Bau läuft auf `windows-latest`, und dieses
+  Abbild ändert sich ohne Zutun. Im Dezember 2026 scheiterte der Bau nach
+  zwei Monaten Pause an einem dort vorinstallierten Werkzeug (`pipx`), das
+  sich mit einer festgeschriebenen Paketfassung nicht vertrug. Vor jedem
+  Release deshalb erst den Bau von Hand starten (siehe oben) und nur bei
+  grünem Ergebnis den Tag setzen. Letzter grüner Bau: 9. Dezember 2026.
+
 ## Herausgeberangabe
 
 Bis 0.7.6 stand „Ministerium der Justiz Rheinland-Pfalz“ als Herausgeber in
