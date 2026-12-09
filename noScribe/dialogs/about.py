@@ -129,7 +129,7 @@ class AboutDialog(ctk.CTkToplevel):
         dürfen nicht davon abhängen, ob eine Sprachdatei gepflegt wurde.
         """
         return (
-            f"Traudi {__version__} · Ministerium der Justiz Rheinland-Pfalz\n"
+            f"Traudi {__version__} · Open-Source-Projekt (GPL-3.0)\n"
             f"{PROJECT_URL}\n"
             "\n"
             "Herkunft\n"

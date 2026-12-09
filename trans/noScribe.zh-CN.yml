@@ -21,7 +21,7 @@ zh-CN: &defaults
   models_error: "下载失败：%{e}"
   models_none: "未安装语音模型。没有模型无法转录。"
   app_name: Traudi
-  app_authority: "Ministerium der Justiz · Rheinland-Pfalz"
+  app_authority: "Open-Source-Projekt · GPL-3.0"
   app_header: 面向司法机构的转录
   label_advanced: 高级选项
   welcome_message: 你好，Traudi已准备就绪！

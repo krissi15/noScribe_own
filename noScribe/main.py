@@ -1447,8 +1447,9 @@ class App(ctk.CTk):
             text_color='text_muted')
         self.header_label.pack(pady=[0, 10], anchor='w')
 
-        # The state coat of arms is a protected emblem (WappG RP), so the origin
-        # of the app is stated in words and by the flag colours below.
+        # Herausgeber ist das Projekt, keine Behoerde -- deshalb steht hier kein
+        # Ministerium (trans/*.yml, Schluessel app_authority). Das Landeswappen
+        # ist ein geschuetztes Hoheitszeichen und wird nicht verwendet.
         self.authority_label = self._themed(
             ctk.CTkLabel(self.frame_header, text=t('app_authority'),
                          font=ctk.CTkFont(size=12)),

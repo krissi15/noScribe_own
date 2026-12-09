@@ -6,7 +6,9 @@
 !define APP_NAME "Traudi"
 !define APP_ICON "#*app_icon*#"
 !define APP_USER_MODEL_ID "de.rlp.justiz.Traudi"
-!define COMP_NAME "Ministerium der Justiz Rheinland-Pfalz"
+; Herausgeber ist das Projekt selbst. Eine Behoerde steht hier erst, wenn sie
+; die Anwendung tatsaechlich herausgibt (siehe UEBERGABE.md).
+!define COMP_NAME "Traudi (Open-Source-Projekt)"
 !define WEB_SITE "https://github.com/krissi15/noScribe_own"
 ; VERSION ist vierstellig, weil VIProductVersion das verlangt. Was Windows in
 ; "Apps & Features" anzeigt und was eine Erkennungsregel der Softwareverteilung

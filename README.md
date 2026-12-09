@@ -10,6 +10,12 @@ nach der einmaligen Einrichtung braucht die Anwendung keinen Internetzugang.
 Traudi ist eine Abwandlung von [noScribe](https://github.com/kaixxx/noScribe)
 von Kai Dröge (GPL-3.0).
 
+> **Stand Dezember 2026:** Version 0.7.7 ist der Abschlussstand des bisherigen
+> Betreuers; das Projekt wird übergeben. Was erledigt ist, was offen blieb und
+> wie ein Release entsteht, steht in [UEBERGABE.md](UEBERGABE.md). Traudi ist
+> ein privates Open-Source-Projekt und **kein Angebot des Landes
+> Rheinland-Pfalz**.
+
 ![Hauptfenster](img/traudi_main_window.png)
 
 ---
@@ -152,7 +158,8 @@ direkte Ausführen von PowerShell-Skripten standardmäßig verbietet
 (`ExecutionPolicy: Restricted`). Wer die Richtlinie gelockert hat, kann
 `.\setup.ps1` auch direkt aufrufen.
 
-Für NVIDIA-Grafikkarten: `.\setup.bat -Cuda` (CUDA 12.8, Treiber ab 570.65).
+Für NVIDIA-Grafikkarten: `.\setup.bat -Cuda` (CUDA 12.8, Treiber ab 570.65) —
+bisher nicht auf einer Grafikkarte erprobt.
 
 ### macOS (Apple Silicon) und Linux
 
@@ -223,7 +230,7 @@ Dasselbe Token muss als Repository-Secret `HF_TOKEN` hinterlegt sein, damit der
 - **Audiodatei** — nahezu jedes Audio- und Videoformat. Mehrere Dateien auf einmal landen in der Warteschlange.
 - **Transkript speichern unter** — `.html` (Vorgabe, auch vom Editor lesbar), `.vtt` (Untertitel, z. B. für [EXMARaLDA](https://exmaralda.org/)) oder `.txt`.
 - **Sprache** — „Auto" erkennt sie selbst, „Multilingual" für gemischte Aufnahmen (experimentell).
-- **Modell** — `precise` ist die Empfehlung. `fast` ist auf schwachen Rechnern rund 30 % schneller, verlangt aber mehr Nacharbeit.
+- **Modell** — `precise` ist die Empfehlung. `fast` ist dasselbe Modell (large-v3-turbo) in einer vorab auf 8 Bit gerundeten Fassung. Auf dem Prozessor rechnet Traudi ohnehin beide mit 8 Bit; ein Tempovorteil von `fast` ist dort nicht gemessen.
 - **Sprecher:in erkennen** — „auto" schätzt die Anzahl. Ist sie bekannt, verbessert die feste Angabe das Ergebnis deutlich. „none" schaltet die Erkennung ab und spart viel Zeit.
 
 ### Hinter „Erweiterte Optionen"
@@ -246,12 +253,17 @@ Warteschlange".
 
 ### Editor
 
-Der Knopf *Editor* öffnet `noScribeEdit`, ein separates Programm zum Prüfen und
-Korrigieren des Transkripts. Es liegt in einem eigenen Repository und ist
-optional:
+Der Knopf *Editor* öffnet den Traudi-Editor, ein eigenes Programm zum Prüfen
+und Korrigieren des Transkripts. Der Installer bringt ihn mit (Startmenü:
+„Traudi Editor“). Ein Klick ins Transkript springt an die Stelle in der
+Aufnahme.
+
+Für die Entwicklung liegt er im Ordner [`noScribeEdit/`](noScribeEdit/) dieses
+Repositorys (übernommen aus
+[kaixxx/noScribeEditor](https://github.com/kaixxx/noScribeEditor) und
+angepasst). Das Setup installiert seine Abhängigkeiten nicht mit:
 
 ```bash
-git clone https://github.com/kaixxx/noScribeEditor.git noScribeEdit
 venv/bin/python -m pip install -r noScribeEdit/environments/requirements.txt
 ```
 
@@ -292,8 +304,18 @@ Vergleichstext. Aufbau der Eingabedatei: siehe Kopf des Skripts.
 sprechende Person, wenig Hall, wenig Hintergrundgeräusch. Aufnahmen aus
 Videokonferenzen sind meist gut, Handyaufnahmen quer über einen Tisch selten.
 
-Eine Stunde Audio braucht auf einer CPU je nach Rechner **zwei bis fünf
-Stunden**. Mit NVIDIA-Grafikkarte ist es ein Vielfaches schneller.
+Wie lange eine Transkription dauert, hängt stark vom Rechner ab und ist
+**nicht systematisch gemessen**. Als Anhalt: Auf einem Dienstlaptop (Intel
+Core 3 100U, 16 GB) war Version 0.7.6 bei einer Aufnahme von 74 Minuten nach
+zwei Stunden noch mit der Sprechererkennung beschäftigt. 0.7.7 ist dort
+schneller, eine Zeit wurde aber nicht festgehalten. Rechnen Sie auf dem
+Prozessor mit einem Mehrfachen der Aufnahmelänge; ohne Sprechererkennung
+(„none") geht es deutlich schneller.
+
+Die Variante für NVIDIA-Grafikkarten (CUDA) wird gebaut und startet, ist aber
+**nie auf einer Grafikkarte erprobt** worden. Ob und wie viel sie bringt, ist
+offen. Nachmessen lässt sich beides mit `--benchmark`
+(siehe [Messen und vergleichen](#messen-und-vergleichen)).
 
 Wird die Anzahl der sprechenden Personen fest angegeben statt „auto", wird die
 Zuordnung deutlich zuverlässiger.
@@ -390,9 +412,12 @@ choco install nsis           # einmalig, als Administrator
 .\setup.bat                  # falls noch nicht geschehen
 venv\Scripts\activate
 python pyinstaller\win_build.py            # CPU
-python pyinstaller\win_build.py --cuda     # CUDA
 python pyinstaller\win_build.py --skip-nsis  # nur den dist-Ordner
+python pyinstaller\win_build.py --cuda --skip-nsis  # CUDA: nur als Ordner
 ```
+
+Für die CUDA-Variante gibt es keinen Installer: Die Nvidia-Bibliotheken
+sprengen die 2-GB-Grenze von NSIS.
 
 Das Ergebnis liegt unter `pyinstaller/win_installer/`. Der Installer enthält
 **keine** Whisper-Gewichte — die lädt Traudi beim ersten Start. Das entpackte
@@ -439,6 +464,16 @@ Die KI-Modelle haben eigene Lizenzen: die Gewichte der Sprechererkennung
 CC-BY-4.0 (pyannote, WeSpeaker), Whisper MIT. Namensnennung, Quellen und die
 noch offenen Fragen stehen in [MODELLE_LIZENZEN.md](MODELLE_LIZENZEN.md); die
 Datei liegt auch dem Installer bei.
+
+### Herausgeber
+
+Herausgeber ist das Projekt selbst. Bis 0.7.6 nannten Installer, Kopfzeile,
+Startbild und Über-Dialog das „Ministerium der Justiz Rheinland-Pfalz“, obwohl
+kein Auftrag des Ministeriums vorliegt; ab 0.7.7 steht dort
+„Open-Source-Projekt · GPL-3.0“. Übernimmt eine Behörde die Anwendung förmlich,
+lässt sich die Angabe an vier Stellen ändern (siehe
+[UEBERGABE.md](UEBERGABE.md)). Die Bildschirmfotos in diesem README zeigen noch
+die alte Kopfzeile.
 
 ### Zum Landeswappen
 

@@ -21,7 +21,7 @@ pt:
   models_error: "Falha no download: %{e}"
   models_none: "Nenhum modelo de voz instalado. Sem ele não é possível transcrever."
   app_name: Traudi
-  app_authority: "Ministerium der Justiz · Rheinland-Pfalz"
+  app_authority: "Open-Source-Projekt · GPL-3.0"
   app_header: Transcrição para a Justiça
   label_advanced: Opções avançadas
   welcome_message: Olá, o Traudi está pronto!

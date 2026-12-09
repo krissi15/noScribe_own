@@ -34,7 +34,10 @@ sieben Fachperspektiven.
 
 Schnellere Sprechererkennung auf dem Prozessor:
 
-- Der teuerste Schritt („Embeddings“) ist etwa 3,5-mal so schnell.
+- Der teuerste Schritt („Embeddings“) ist etwa 3,5-mal so schnell
+  (Labormessung). Im Selbsttest auf dem Bau-Rechner läuft die ganze
+  Sprechererkennung 2,7-mal so schnell (6,0 s statt 16,0 s bei 30 Sekunden
+  Aufnahme); auf Dienstrechnern wurde nicht gemessen.
   pyannote schickte jedes 10-Sekunden-Fenster dreimal durch das
   Stimmabdruck-Netz -- einmal je möglichem Sprecher, auch wenn dort niemand
   sprach. Traudi rechnet jedes Fenster einmal und Fenster ohne Sprache gar
@@ -58,7 +61,7 @@ Schnellere Sprechererkennung auf dem Prozessor:
 - Grafikkarten-Variante (Nvidia, CUDA) wird als ZIP gebaut. Einen Installer
   gibt es dafür nicht: Die Nvidia-Bibliotheken allein sprengen die
   2-GB-Grenze von NSIS. Der Messmodus hält fest, ob die Grafikkarte genutzt
-  wurde.
+  wurde. Die Variante ist nie auf einer Grafikkarte erprobt worden.
 
 Nachprüfbarkeit des Transkripts:
 
@@ -91,6 +94,18 @@ Lizenzen:
   und Lizenzen der Modelle -- pyannote community-1 und WeSpeaker (CC-BY-4.0),
   PLDA (BUT), Whisper (MIT). Offene Punkte sind ausdrücklich benannt. Der
   Über-Dialog nennt die Modelle und ihre Lizenzen.
+
+Herausgeber und Übergabe:
+
+- Installer, Kopfzeile, Startbild und Über-Dialog nennen nicht mehr das
+  „Ministerium der Justiz Rheinland-Pfalz“ als Herausgeber, sondern
+  „Open-Source-Projekt · GPL-3.0“. Ein Auftrag des Ministeriums liegt nicht
+  vor.
+- README: unbelegte Angaben zur Geschwindigkeit berichtigt (`fast` ist auf
+  dem Prozessor nicht nachweislich schneller als `precise`; die Dauer je
+  Stunde Aufnahme ist nicht gemessen); der Editor liegt im selben Repository.
+- Neue Datei `UEBERGABE.md`: Stand, offene Befunde der Fachprüfung und der
+  Weg zu einem Release.
 
 Bau:
 

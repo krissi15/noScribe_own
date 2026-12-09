@@ -21,7 +21,7 @@ de:
   models_error: "Download fehlgeschlagen: %{e}"
   models_none: "Kein Sprachmodell installiert. Ohne Modell kann nicht transkribiert werden."
   app_name: Traudi
-  app_authority: "Ministerium der Justiz · Rheinland-Pfalz"
+  app_authority: "Open-Source-Projekt · GPL-3.0"
   app_header: Transkription für die Justiz
   label_advanced: Erweiterte Optionen
   welcome_message: Hallo, Traudi ist bereit!

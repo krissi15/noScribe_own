@@ -93,7 +93,7 @@ def make_splash() -> None:
     draw.text((108, 28), 'Traudi', font=_font(SANS_BOLD, 30), fill=WHITE)
     draw.text((110, 66), 'Transkription für die Justiz',
               font=_font(SANS, 13), fill=BORDER)
-    draw.text((28, 128), 'Ministerium der Justiz Rheinland-Pfalz',
+    draw.text((28, 128), 'Open-Source-Projekt · GPL-3.0',
               font=_font(SANS, 13), fill=BLACK)
     draw.text((28, 156), 'Die Anwendung wird gestartet …',
               font=_font(SANS, 13), fill=MUTED)
