@@ -45,6 +45,12 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          # pipx gehoert zum Runner-Abbild, nicht zu Traudi. Im Dezember 2026
+          # verlangte die dort vorinstallierte Fassung ein neueres filelock als
+          # das festgeschriebene, und `pip check` unten liess den Bau scheitern.
+          # Was ausgeliefert wird, soll nicht vom Abbild abhaengen -- also
+          # weicht pipx, nicht die festgeschriebene Fassung.
+          python -m pip uninstall -y pipx
           # Festgeschriebene Fassungen, siehe Kopf von constraints_win_cpu.txt.
           # Fuer CUDA gibt es (noch) keine solche Liste.
           $pins = @()
